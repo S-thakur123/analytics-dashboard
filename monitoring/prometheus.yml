@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 5s # How often to check for data
+
+scrape_configs:
+  - job_name: 'spring-backend'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: ['host.docker.internal:8080'] # Points to your Java app
