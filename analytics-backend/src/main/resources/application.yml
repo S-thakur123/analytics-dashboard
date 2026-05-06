@@ -1,0 +1,23 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+  data:
+    mongodb:
+      uri: mongodb://127.0.0.1:27017/analytics_db
+  main:
+    web-application-type: reactive
+
+server:
+  port: 8080
+  elasticsearch:
+    uris: http://localhost:9200
+    # Higher timeout for enterprise-grade bulk indexing
+    connection-timeout: 5s
+    socket-timeout: 30s
+
+
+
+# Expose the monitoring endpoint
+  management.endpoints.web.exposure.include=health,info,prometheus
+  management.endpoint.prometheus.enabled=true
